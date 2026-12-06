@@ -60,3 +60,16 @@ userInput.addEventListener("keydown", function(event) {
         sendMessage();
     }
 });
+// Company Search Filter
+function searchCompany() {
+    let input = document.getElementById("companySearch").value.toLowerCase();
+    let cards = document.getElementsByClassName("company-card");
+    for (let i = 0; i < cards.length; i++) {
+        let name = cards[i].textContent.toLowerCase();
+        if (name.includes(input)) {
+            cards[i].style.display = "";
+        } else {
+            cards[i].style.display = "none";
+        }
+    }
+}
