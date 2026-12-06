@@ -21,8 +21,11 @@ def chat():
         return jsonify({"reply": "Please enter a question."}), 400
     if len(user_message) > 1000:
         return jsonify({"reply": "Please keep your question under 1000 characters."}), 400
-    bot_response = get_bot_response(user_message)
-    save_chat(user_message, bot_response)
+       bot_response = get_bot_response(user_message)
+    try:
+        save_chat(user_message, bot_response)
+    except Exception as e:
+        print("DB save skipped:", e)
     return jsonify({"reply": bot_response})
 
 @app.route("/admin/login", methods=["GET", "POST"])
