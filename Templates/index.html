@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GITA Assistant | GITA Autonomous College</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="main-wrapper">
+    <div class="left-panel">
+        <div class="logo">GITA</div>
+        <h2>GITA Autonomous<br>College, Bhubaneswar</h2>
+        <p>Your Smart Campus Assistant</p>
+        <div class="stats">
+            <div><b>NAAC A+</b><span>Accredited</span></div>
+            <div><b>25+</b><span>Courses</span></div>
+            <div><b>100%</b><span>Placement Support</span></div>
+        </div>
+        <a href="https://gita.edu.in" target="_blank" class="visit-btn">Visit gita.edu.in ↗</a>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="online-dot"></div>
+            <div>
+                <h1>GITA Assistant</h1>
+                <p>Online • Replies instantly</p>
+            </div>
+            <span class="badge">AI POWERED</span>
+        </header>
+
+        <div class="chat-box" id="chatBox">
+            <div class="message bot">
+                Hello! 👋 Welcome to <b>GITA Autonomous College</b>.<br><br>
+                Ask me about Admission, Courses, Fees, Placements, Hostel & more.<br><br>
+                Admission ke liye bas likho: <b>How can I apply for admission?</b>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Ask about GITA College..." maxlength="1000" autocomplete="off">
+            <button id="sendBtn" onclick="sendMessage()">➤ Send</button>
+        </div>
+
+        <div class="suggestions">
+            <button onclick="askQuestion('How can I apply for admission?')">🎓 Admission</button>
+            <button onclick="askQuestion('What courses are available?')">📚 Courses</button>
+            <button onclick="askQuestion('What is the fee structure?')">💰 Fees</button>
+            <button onclick="askQuestion('Does the college provide placements?')">💼 Placements</button>
+            <button onclick="askQuestion('Does the college provide hostel facilities?')">🏠 Hostel</button>
+        </div>
+
+        <footer>
+            <p>GITA Autonomous College • Bhubaneswar | Minor Project</p>
+            <a href="/admin/login">Admin Login</a> • <a href="https://gita.edu.in" target="_blank">gita.edu.in</a>
+        </footer>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
